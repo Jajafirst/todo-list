@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f5f5f5; font-family: 'Sarabun', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  .card { background: white; border-radius: 16px; padding: 48px 32px; width: 340px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  h2 { font-size: 24px; font-weight: 700; text-align: center; margin-bottom: 4px; }
+  .sub { text-align: center; color: #888; margin-bottom: 32px; font-size: 15px; }
+  label { font-size: 14px; font-weight: 500; display: block; margin-bottom: 6px; margin-top: 16px; }
+  input { width: 100%; padding: 12px 14px; border: 1px solid #ddd; border-radius: 10px; font-size: 14px; outline: none; }
+  input:focus { border-color: #333; }
+  .btn { width: 100%; padding: 14px; background: #111; color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 24px; }
+  .divider { border: none; border-top: 1px solid #eee; margin: 20px 0; }
+  .bottom { text-align: center; font-size: 14px; color: #666; }
+  .bottom a { color: #111; font-weight: 700; text-decoration: none; }
+  .error { background: #fff0f0; color: #c00; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>เข้าสู่ระบบ</h2>
+  <p class="sub">To-Do List</p>
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  <form method="POST">
+    <label>ชื่อผู้ใช้</label>
+    <input name="username" placeholder="กรอก username" />
+    <label>รหัสผ่าน</label>
+    <input name="password" type="password" placeholder="รหัสผ่าน" />
+    <button class="btn" type="submit">เข้าสู่ระบบ</button>
+  </form>
+  <hr class="divider">
+  <p class="bottom">ยังไม่มีบัญชี? <a href="/register">สมัครสมาชิก</a></p>
+</div>
+</body>
+</html>
